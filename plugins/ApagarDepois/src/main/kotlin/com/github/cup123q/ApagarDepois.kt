@@ -154,7 +154,7 @@ class ApagarDepois : Plugin() {
     /** Converte "1s", "500ms", "5m"... em milissegundos. Sem unidade = segundos. */
     private fun lerTempo(texto: String): Long? {
         val partes = Regex("""^\s*(\d+(?:[.,]\d+)?)\s*([mM][sS]|[sSmMhHdD])?\s*$""")
-            .find(texto) ?: return null
+            .find(texto, 0) ?: return null
         val numero = partes.groupValues[1].replace(',', '.').toDouble()
         val fator = when (partes.groupValues[2]) {
             "ms", "Ms", "mS", "MS" -> 1L
