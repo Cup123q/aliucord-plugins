@@ -1,0 +1,8 @@
+# ApagarDepois
+
+Plugin para Aliucord que apaga suas mensagens depois de um tempo.
+
+- `/temp tempo:1s mensagem:oi`
+- Segure uma mensagem sua e toque em **Apagar depois...**
+
+Tempos: `500ms`, `1s`, `5m`, `2h`, `1d` (máximo `7d`).
