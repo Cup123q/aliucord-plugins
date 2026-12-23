@@ -6,3 +6,7 @@ Plugin para Aliucord que apaga suas mensagens depois de um tempo.
 - Segure uma mensagem sua e toque em **Apagar depois...**
 
 Tempos: `500ms`, `1s`, `5m`, `2h`, `1d` (máximo `7d`).
+
+## OwO
+
+Troca `r`/`l` por `w` e às vezes adiciona `uwu`, `:3`, `nya~` e um h-ífen. Ajuste com `/owo`.
