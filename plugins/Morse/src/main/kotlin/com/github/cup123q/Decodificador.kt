@@ -13,7 +13,7 @@ object Decodificador {
                 "----- 0 .---- 1 ..--- 2 ...-- 3 ....- 4 ..... 5 -.... 6 --... 7 ---.. 8 ----. 9 " +
                 ".-.-.- . --..-- , ..--.. ? -.-.-- ! -..-. / -.--. ( -.--.- ) .-... & ---... : " +
                 "-.-.-. ; -...- = .-.-. + -....- - ..--.- _ .-..-. \" .----. ' .--.-. @ " +
-                "..-.. É -.-.. Ç .--.- À ...---... SOS"
+                "..-.. É ---. Ó -.-.. Ç .--.- À ...---... SOS"
             )
         val partes = Pattern.compile(" ").split(pares)
         var i = 0
@@ -43,22 +43,32 @@ object Decodificador {
             .replace('·', '.')
 
         if (!SO_MORSE.matcher(limpo).matches()) return null
-        // Evita traduzir "...", "---" e afins
-        if (!limpo.contains(".") || !(limpo.contains("-") || limpo.contains("_"))) return null
+        // Só pontos ou só traços: exige dois grupos, um deles com 2+ sinais.
+        // Assim ".... .." (HI) passa, mas "...", "---" e ". . ." não.
+        val misturado = limpo.contains(".") && (limpo.contains("-") || limpo.contains("_"))
+        if (!misturado) {
+            val grupos = ENTRE_LETRAS.split(limpo.trim())
+            if (grupos.size < 2 || grupos.none { it.length >= 2 }) return null
+        }
 
         val saida = StringBuilder()
         var letras = 0
+        var certos = 0
+        var errados = 0
         for (palavra in ENTRE_PALAVRAS.split(limpo.replace('_', '-'))) {
             var comecou = false
             for (sinal in ENTRE_LETRAS.split(palavra)) {
                 if (sinal.length == 0) continue
-                val letra = TABELA[sinal] ?: return null
+                val conhecida = TABELA[sinal]
+                if (conhecida == null) errados++ else certos++
+                val letra = conhecida ?: "?"
                 if (!comecou && saida.length > 0) saida.append(' ')
                 comecou = true
                 saida.append(letra)
                 letras += letra.length
             }
         }
-        return if (letras >= 2) saida.toString() else null
+        // Aceita um erro de digitação, desde que a maior parte seja válida
+        return if (letras >= 2 && certos >= errados * 3) saida.toString() else null
     }
 }
