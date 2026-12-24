@@ -10,3 +10,7 @@ Tempos: `500ms`, `1s`, `5m`, `2h`, `1d` (máximo `7d`).
 ## OwO
 
 Troca `r`/`l` por `w` e às vezes adiciona `uwu`, `:3`, `nya~` e um h-ífen. Ajuste com `/owo`.
+
+## Predict
+
+`/predict alvo:@pessoa` copia a próxima mensagem dela quase na mesma hora. `/predict` sem alvo cancela.
