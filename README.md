@@ -14,3 +14,7 @@ Troca `r`/`l` por `w` e às vezes adiciona `uwu`, `:3`, `nya~` e um h-ífen. Aju
 ## Predict
 
 `/predict alvo:@pessoa` copia a próxima mensagem dela quase na mesma hora. `/predict` sem alvo cancela.
+
+## Morse
+
+Mostra a tradução embaixo de mensagens em código Morse (só na sua tela). Use espaço entre letras e `/` entre palavras.
