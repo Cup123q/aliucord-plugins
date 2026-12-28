@@ -18,3 +18,7 @@ Troca `r`/`l` por `w` e às vezes adiciona `uwu`, `:3`, `nya~` e um h-ífen. Aju
 ## Morse
 
 Mostra a tradução embaixo de mensagens em código Morse (só na sua tela). Use espaço entre letras e `/` entre palavras.
+
+## Limpar
+
+`/limpar quantidade:10` apaga suas últimas mensagens no canal (máximo 100). `/limpar` sem quantidade para.
